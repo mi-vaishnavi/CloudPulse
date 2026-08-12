@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CloudPulse - API-powered developer dashboard" />
+  <title>CloudPulse | API Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">☁</div>
+      <div>
+        <h1>CloudPulse</h1>
+        <p>Real-time API dashboard</p>
+      </div>
+    </div>
+    <div class="header-badge"><span class="pulse-dot"></span> API Powered</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">CLOUD COMPUTING • API INTEGRATION</span>
+        <h2>One dashboard.<br><span>Four live APIs.</span></h2>
+        <p>Explore real-time weather, developer, space, and visitor data through a single responsive web application.</p>
+      </div>
+      <div class="hero-stat">
+        <strong id="apiCount">4</strong>
+        <span>integrated APIs</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">SYSTEM MONITOR</span>
+          <h3>API Status</h3>
+        </div>
+        <button class="ghost-btn" id="refreshAll">↻ Refresh all</button>
+      </div>
+
+      <div class="status-grid">
+        <article class="status-card" id="status-weather">
+          <div class="status-icon weather-icon">☀</div>
+          <div><h4>Weather API</h4><p>Open-Meteo</p></div>
+          <span class="status-pill checking">Checking</span>
+        </article>
+        <article class="status-card" id="status-github">
+          <div class="status-icon github-icon">◉</div>
+          <div><h4>GitHub API</h4><p>GitHub REST</p></div>
+          <span class="status-pill checking">Checking</span>
+        </article>
+        <article class="status-card" id="status-nasa">
+          <div class="status-icon nasa-icon">✦</div>
+          <div><h4>NASA API</h4><p>APOD</p></div>
+          <span class="status-pill checking">Checking</span>
+        </article>
+        <article class="status-card" id="status-visitor">
+          <div class="status-icon visitor-icon">↗</div>
+          <div><h4>Visitor API</h4><p>CountAPI</p></div>
+          <span class="status-pill checking">Checking</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="two-column">
+      <article class="panel weather-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">LIVE DATA</span>
+            <h3>🌤 Weather Intelligence</h3>
+          </div>
+          <span class="live-label"><span class="pulse-dot"></span> Live</span>
+        </div>
+
+        <div class="search-row">
+          <input id="cityInput" type="text" value="Hyderabad" placeholder="Enter a city..." autocomplete="off" />
+          <button id="weatherSearch">Search</button>
+        </div>
+
+        <div id="weatherError" class="error-message hidden"></div>
+
+        <div class="weather-main">
+          <div>
+            <p class="location" id="weatherLocation">Hyderabad, India</p>
+            <div class="temperature"><span id="temperature">--</span><sup>°C</sup></div>
+            <p class="condition" id="weatherCondition">Loading weather...</p>
+          </div>
+          <div class="weather-symbol" id="weatherSymbol">☀️</div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric"><span>💧 Humidity</span><strong id="humidity">--%</strong></div>
+          <div class="metric"><span>💨 Wind</span><strong id="wind">-- km/h</strong></div>
+          <div class="metric"><span>🌡 Feels like</span><strong id="feelsLike">--°C</strong></div>
+          <div class="metric"><span>☁ Cloud cover</span><strong id="cloudCover">--%</strong></div>
+        </div>
+      </article>
+
+      <article class="panel visitor-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">ANALYTICS</span>
+            <h3>👥 Visitor Analytics</h3>
+          </div>
+          <span class="api-tag">API</span>
+        </div>
+
+        <div class="visitor-number">
+          <span id="visitorCount">----</span>
+          <small>Total visitors</small>
+        </div>
+
+        <div class="visitor-stats">
+          <div>
+            <span>Requests today</span>
+            <strong id="requestCount">----</strong>
+          </div>
+          <div>
+            <span>Counter namespace</span>
+            <strong>cloudpulse</strong>
+          </div>
+        </div>
+
+        <p class="panel-note">This number is incremented through an external counter API whenever the dashboard loads.</p>
+      </article>
+    </section>
+
+    <section class="panel github-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="section-kicker">DEVELOPER DATA</span>
+          <h3>🧑‍💻 GitHub Developer Explorer</h3>
+        </div>
+        <span class="api-tag">REST API</span>
+      </div>
+
+      <div class="search-row github-search">
+        <span class="input-prefix">@</span>
+        <input id="githubInput" type="text" value="octocat" placeholder="Enter GitHub username..." autocomplete="off" />
+        <button id="githubSearch">Search profile</button>
+      </div>
+
+      <div id="githubError" class="error-message hidden"></div>
+
+      <div class="github-profile" id="githubProfile">
+        <img id="githubAvatar" src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub profile" />
+        <div class="profile-info">
+          <div class="profile-title">
+            <div>
+              <h4 id="githubName">The Octocat</h4>
+              <p id="githubUsername">@octocat</p>
+            </div>
+            <a id="githubLink" href="https://github.com/octocat" target="_blank" rel="noopener">View profile ↗</a>
+          </div>
+          <p id="githubBio">GitHub's friendly mascot.</p>
+          <div class="github-metrics">
+            <div><strong id="followers">--</strong><span>Followers</span></div>
+            <div><strong id="following">--</strong><span>Following</span></div>
+            <div><strong id="repos">--</strong><span>Repositories</span></div>
+            <div><strong id="gists">--</strong><span>Gists</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="repo-section">
+        <div class="repo-header">
+          <h4>Recent repositories</h4>
+          <span id="repoStatus">Loading...</span>
+        </div>
+        <div class="repo-grid" id="repoGrid"></div>
+      </div>
+    </section>
+
+    <section class="panel nasa-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="section-kicker">SPACE DATA</span>
+          <h3>🚀 NASA — Astronomy Picture of the Day</h3>
+        </div>
+        <span class="api-tag">APOD</span>
+      </div>
+
+      <div id="nasaError" class="error-message hidden"></div>
+
+      <div class="nasa-content">
+        <div class="nasa-media" id="nasaMedia">
+          <div class="skeleton skeleton-image"></div>
+        </div>
+        <div class="nasa-info">
+          <span class="date-badge" id="nasaDate">Loading...</span>
+          <h4 id="nasaTitle">Loading NASA picture...</h4>
+          <p id="nasaDescription">Fetching today's Astronomy Picture of the Day.</p>
+          <a id="nasaLink" href="#" target="_blank" rel="noopener" class="text-link hidden">Open NASA source ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="api-explainer">
+      <div class="section-heading centered">
+        <div>
+          <span class="section-kicker">UNDER THE HOOD</span>
+          <h3>How CloudPulse uses APIs</h3>
+        </div>
+      </div>
+
+      <div class="flow">
+        <div class="flow-node user-node"><span>👤</span><strong>User</strong><small>Interacts with dashboard</small></div>
+        <div class="flow-line"></div>
+        <div class="flow-node main-node"><span>☁</span><strong>CloudPulse</strong><small>HTML + CSS + JavaScript</small></div>
+        <div class="flow-line"></div>
+        <div class="api-nodes">
+          <div><span>☀️</span><strong>Weather API</strong><small>Weather data</small></div>
+          <div><span>◉</span><strong>GitHub API</strong><small>Developer data</small></div>
+          <div><span>🚀</span><strong>NASA API</strong><small>Space data</small></div>
+          <div><span>👥</span><strong>Visitor API</strong><small>Visit count</small></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>CloudPulse</strong> • API Integration Demonstration</div>
+      <div>Built with HTML • CSS • JavaScript • REST APIs</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
